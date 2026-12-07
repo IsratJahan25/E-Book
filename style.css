@@ -1,0 +1,865 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+    --navy: #111a2e;
+    --sidebar: #1c2942;
+    --blue: #536dfe;
+    --cyan: #43c6d5;
+    --ink: #1b2740;
+    --muted: #7b879d;
+    --line: #e8edf5;
+    --bg: #f4f6fb
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh
+}
+
+button,
+input {
+    font: inherit
+}
+
+.topbar {
+    height: 76px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    gap: 28px;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 10
+}
+
+.brand {
+    font: 700 24px 'Space Grotesk', sans-serif;
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 220px
+}
+
+.brand span:last-child {
+    color: #53cad8
+}
+
+.brand-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #55d0dc, #6574ff);
+    display: grid;
+    place-items: center;
+    color: #142039
+}
+
+.tagline {
+    font-size: 9px;
+    letter-spacing: 1.8px;
+    color: #91a0b9;
+    flex: 1
+}
+
+.search-box {
+    height: 42px;
+    width: 320px;
+    border: 1px solid #35435d;
+    border-radius: 9px;
+    background: #1b2942;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px
+}
+
+.search-box span {
+    font-size: 23px;
+    color: #9aa8bf
+}
+
+.search-box input {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: white;
+    width: 100%;
+    font-size: 12px
+}
+
+.search-box input::placeholder {
+    color: #9aa8bf
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    color: white;
+    font-size: 23px
+}
+
+.sidebar {
+    position: fixed;
+    top: 76px;
+    bottom: 0;
+    left: 0;
+    width: 255px;
+    background: var(--sidebar);
+    padding: 30px 16px;
+    display: flex;
+    flex-direction: column;
+    z-index: 8
+}
+
+.sidebar-title {
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    font-weight: 700;
+    color: #91a0b9;
+    padding: 0 10px 17px
+}
+
+.course-menu {
+    display: grid;
+    gap: 7px
+}
+
+.course-button {
+    border: 0;
+    border-radius: 9px;
+    padding: 13px 11px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: transparent;
+    color: #c8d1e0;
+    text-align: left;
+    cursor: pointer;
+    transition: .2s
+}
+
+.course-button:hover {
+    background: #ffffff10;
+    color: white
+}
+
+.course-button.active {
+    background: linear-gradient(100deg, #536dfe, #4560e8);
+    color: white;
+    box-shadow: 0 7px 18px #405ef533
+}
+
+.course-emoji {
+    font-size: 17px;
+    width: 23px;
+    text-align: center
+}
+
+.course-button strong {
+    font-size: 12px;
+    font-weight: 600;
+    flex: 1
+}
+
+.course-index {
+    font-size: 9px;
+    color: #91a0b9
+}
+
+.course-button.active .course-index {
+    color: #e2e7ff
+}
+
+.sidebar-tip {
+    margin-top: auto;
+    background: #273752;
+    border: 1px solid #354765;
+    border-radius: 12px;
+    padding: 15px;
+    color: white
+}
+
+.sidebar-tip span {
+    color: #62d0dc;
+    font-size: 19px
+}
+
+.sidebar-tip strong {
+    display: block;
+    font-size: 12px;
+    margin: 7px 0 5px
+}
+
+.sidebar-tip p {
+    font-size: 10px;
+    line-height: 1.6;
+    color: #b0bdd0
+}
+
+.main {
+    margin-left: 255px;
+    padding: 30px 38px 20px;
+    max-width: 1600px
+}
+
+.hero {
+    background: linear-gradient(110deg, #fff 0%, #fff 65%, #edf0ff 100%);
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    padding: 28px 34px;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden
+}
+
+.eyebrow {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    color: #8491a7
+}
+
+.hero h1 {
+    font: 700 36px/1.13 'Space Grotesk', sans-serif;
+    letter-spacing: -1.3px;
+    margin: 12px 0 9px
+}
+
+.hero h1 span {
+    color: var(--blue)
+}
+
+.hero-text {
+    font-size: 12px;
+    color: var(--muted)
+}
+
+.hero-shape {
+    width: 145px;
+    height: 115px;
+    border: 1px solid #c4cbff;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    position: relative;
+    transform: rotate(-12deg);
+    margin-right: 35px
+}
+
+.hero-shape:before {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(140deg, #536dfe, #48cbd7);
+    border-radius: 22px;
+    transform: rotate(22deg);
+    box-shadow: 0 12px 25px #536dfe55
+}
+
+.hero-shape b,
+.hero-shape span {
+    z-index: 1;
+    color: white
+}
+
+.hero-shape b {
+    font: 600 13px 'Space Grotesk'
+}
+
+.hero-shape span {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: #536dfe;
+    font-size: 20px
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin: 16px 0
+}
+
+.stat {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.stat-symbol {
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 17px
+}
+
+.purple {
+    background: #efedff;
+    color: #6b63e8
+}
+
+.blue {
+    background: #e5f8fb;
+    color: #20aabb
+}
+
+.orange {
+    background: #fff1e3;
+    color: #e99a44
+}
+
+.stat strong {
+    font: 700 19px 'Space Grotesk';
+    display: block
+}
+
+.stat small {
+    font-size: 8px;
+    color: #8995a9;
+    letter-spacing: 1.1px;
+    font-weight: 700
+}
+
+.content-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 25px 27px;
+    min-height: 390px
+}
+
+.course-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px
+}
+
+.course-heading h2 {
+    font: 700 24px 'Space Grotesk';
+    margin-top: 6px
+}
+
+.course-number {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    background: #edf0ff;
+    color: #536dfe;
+    padding: 8px 11px;
+    border-radius: 30px;
+    white-space: nowrap
+}
+
+.course-description {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin: 10px 0 21px;
+    max-width: 700px
+}
+
+.topic-heading {
+    border-top: 1px solid #edf0f5;
+    padding-top: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px
+}
+
+.topic-heading h3 {
+    font: 600 14px 'Space Grotesk';
+    display: flex;
+    align-items: center;
+    gap: 9px
+}
+
+.topic-heading h3 i {
+    height: 17px;
+    width: 4px;
+    background: var(--blue);
+    border-radius: 5px
+}
+
+.topic-heading>span {
+    font-size: 9px;
+    color: #9aa5b7
+}
+
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px
+}
+
+.topic-button {
+    border: 1px solid #e9edf5;
+    background: white;
+    border-radius: 9px;
+    padding: 11px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: .18s;
+    min-width: 0
+}
+
+.topic-button:hover {
+    border-color: #aab6ff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px #536dfe12
+}
+
+.topic-number {
+    width: 29px;
+    height: 29px;
+    flex: none;
+    border-radius: 8px;
+    background: #f0f2ff;
+    color: #596cf0;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 700
+}
+
+.topic-name {
+    font-size: 10px;
+    font-weight: 700;
+    color: #293750;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.topic-arrow {
+    color: #a0abc0
+}
+
+.no-results {
+    text-align: center;
+    color: #8491a7;
+    font-size: 12px;
+    padding: 45px 10px
+}
+
+.hidden {
+    display: none !important
+}
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    color: #9aa5b7;
+    font-size: 8px;
+    letter-spacing: 1px;
+    padding: 20px 3px
+}
+
+.developer-credit {
+    font-size: 10px;
+    letter-spacing: .35px;
+    color: #74819a;
+    text-align: center
+}
+
+.developer-credit strong {
+    display: inline-block;
+    color: #536dfe;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    margin-left: 3px
+}
+
+.developer-credit i {
+    font-style: normal;
+    color: #20b8c7;
+    margin-left: 3px
+}
+
+.lesson-section p {
+    white-space: pre-line
+}
+
+@media(max-width:680px) {
+    footer {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+        row-gap: 9px
+    }
+
+    .developer-credit {
+        flex-basis: 100%;
+        order: 3
+    }
+}
+
+.lesson-overlay {
+    position: fixed;
+    inset: 0;
+    background: #101a2bc9;
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    padding: 18px
+}
+
+.lesson-panel {
+    width: min(650px, 100%);
+    max-height: 90vh;
+    overflow: auto;
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 25px 80px #0004
+}
+
+.close-button {
+    position: absolute;
+    right: 17px;
+    top: 14px;
+    border: 0;
+    background: #f0f2f8;
+    color: #56627a;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 22px;
+    cursor: pointer
+}
+
+.lesson-panel h2 {
+    font: 700 26px 'Space Grotesk';
+    margin: 10px 0
+}
+
+.lesson-intro {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #748199;
+    margin-bottom: 20px
+}
+
+.lesson-section {
+    margin: 17px 0
+}
+
+.lesson-section h3 {
+    font: 600 14px 'Space Grotesk';
+    margin-bottom: 9px
+}
+
+.lesson-section p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #71809a
+}
+
+pre {
+    background: #111a2e;
+    color: #e5edf8;
+    padding: 17px;
+    border-radius: 10px;
+    overflow: auto;
+    font-size: 12px;
+    line-height: 1.7
+}
+
+.lesson-reminder {
+    font-size: 10px;
+    line-height: 1.7;
+    color: #6475d8;
+    background: #f1f3ff;
+    border-radius: 9px;
+    padding: 12px;
+    margin: 18px 0
+}
+
+.lesson-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px
+}
+
+.lesson-navigation span {
+    font-size: 10px;
+    color: #8793a7
+}
+
+.primary-button,
+.secondary-button {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer
+}
+
+.primary-button {
+    background: var(--blue);
+    color: white
+}
+
+.secondary-button {
+    background: #edf0f7;
+    color: #56627a
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #8b9aff;
+    outline-offset: 2px
+}
+
+@media(max-width:900px) {
+    .main {
+        padding: 24px
+    }
+
+    .tagline {
+        display: none
+    }
+
+    .lesson-panel {
+        padding: 25px
+    }
+}
+
+@media(max-width:680px) {
+    .topbar {
+        height: 66px;
+        padding: 0 14px;
+        gap: 12px
+    }
+
+    .brand {
+        min-width: 0;
+        flex: 1;
+        font-size: 21px
+    }
+
+    .search-box {
+        width: 44vw;
+        height: 38px
+    }
+
+    .menu-toggle {
+        display: block
+    }
+
+    .sidebar {
+        top: 66px;
+        transform: translateX(-105%);
+        transition: transform .25s;
+        width: 270px;
+        box-shadow: 12px 0 25px #0002
+    }
+
+    .sidebar.open {
+        transform: translateX(0)
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 17px 13px
+    }
+
+    .hero {
+        padding: 23px 19px;
+        min-height: 155px
+    }
+
+    .hero h1 {
+        font-size: 28px
+    }
+
+    .hero-text {
+        max-width: 250px;
+        font-size: 10px
+    }
+
+    .hero-shape {
+        width: 90px;
+        height: 80px;
+        margin: 0;
+        transform: scale(.8)
+    }
+
+    .stats {
+        gap: 7px
+    }
+
+    .stat {
+        padding: 10px 8px;
+        gap: 7px
+    }
+
+    .stat-symbol {
+        width: 28px;
+        height: 28px
+    }
+
+    .stat strong {
+        font-size: 16px
+    }
+
+    .stat small {
+        font-size: 7px;
+        letter-spacing: .5px
+    }
+
+    .content-card {
+        padding: 20px 14px
+    }
+
+    .course-heading h2 {
+        font-size: 20px
+    }
+
+    .course-number {
+        font-size: 7px;
+        padding: 6px 8px
+    }
+
+    .topic-grid {
+        grid-template-columns: 1fr
+    }
+
+    .lesson-panel {
+        padding: 25px 18px
+    }
+
+    .lesson-panel h2 {
+        font-size: 22px
+    }
+
+    footer {
+        font-size: 7px
+    }
+}
+
+@media(max-width:390px) {
+    .hero-shape {
+        display: none
+    }
+
+    .search-box {
+        width: 42vw
+    }
+
+    .course-heading {
+        align-items: flex-start;
+        flex-direction: column
+    }
+
+    .stats {
+        grid-template-columns: repeat(3, 1fr)
+    }
+}
+
+
+/* Lesson code tools and learning sections */
+.code-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+    background: #eaf0ff;
+    padding: 9px 12px;
+    border-radius: 9px 9px 0 0;
+    color: #536dfe;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px
+}
+
+.code-toolbar+pre {
+    margin-top: 0;
+    border-radius: 0 0 10px 10px
+}
+
+.copy-button {
+    border: 0;
+    border-radius: 7px;
+    background: #536dfe;
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer
+}
+
+.copy-button:hover {
+    background: #3f56dd
+}
+
+.example-output {
+    background: #f4f7fb;
+    border-left: 3px solid #21afbd;
+    padding: 11px 13px;
+    border-radius: 5px;
+    color: #40516b !important;
+    margin-top: 10px !important;
+    white-space: pre-line
+}
+
+.practice-section {
+    background: #f7f8ff;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #e7eaff
+}
+
+.lesson-section h3 {
+    font-size: 15px
+}
+
+.lesson-section p {
+    font-size: 13px;
+    line-height: 1.85
+}
+
+.lesson-panel {
+    width: min(820px, 100%)
+}
+
+.lesson-panel pre {
+    font-size: 13px;
+    line-height: 1.8;
+    tab-size: 4
+}

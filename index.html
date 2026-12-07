@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnHub | Technology Learning</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">L</span> Learn<span>Hub</span></a>
+    <p class="tagline">YOUR PERSONAL LEARNING SPACE</p>
+    <label class="search-box">
+      <span>⌕</span>
+      <input id="searchInput" type="search" placeholder="Search topics in this course...">
+    </label>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open course menu">☰</button>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <p class="sidebar-title">LEARNING MENU</p>
+    <nav id="courseMenu" class="course-menu"></nav>
+    <div class="sidebar-tip">
+      <span>✦</span>
+      <strong>Keep learning!</strong>
+      <p>Learn a little every day. Practice makes progress.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">WELCOME TO LEARNHUB</p>
+        <h1>Learn today.<br><span>Build tomorrow.</span></h1>
+        <p class="hero-text">Explore your courses, understand each topic and practise with examples.</p>
+      </div>
+      <div class="hero-shape" aria-hidden="true"><span>✦</span><b>Learn</b></div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><span class="stat-symbol purple">▣</span><div><strong id="courseTotal">06</strong><small>COURSES</small></div></div>
+      <div class="stat"><span class="stat-symbol blue">▤</span><div><strong id="topicTotal">--</strong><small>TOPICS</small></div></div>
+      <div class="stat"><span class="stat-symbol orange">✓</span><div><strong>Learn</strong><small>AT YOUR PACE</small></div></div>
+    </section>
+
+    <section class="content-card">
+      <div class="course-heading">
+        <div><p class="eyebrow">YOUR CLASSROOM</p><h2 id="courseTitle">Computer Fundamental</h2></div>
+        <span class="course-number" id="courseNumber">COURSE 01 / 06</span>
+      </div>
+      <p id="courseDescription" class="course-description"></p>
+      <div class="topic-heading"><h3><i></i> Course Topics</h3><span id="topicCount"></span></div>
+      <div id="topicList" class="topic-grid"></div>
+      <div id="noResults" class="no-results hidden">No topics found. Try another search.</div>
+    </section>
+
+    <footer>
+      <span>© 2026 LearnHub</span>
+      <span class="developer-credit">Designed &amp; Developed By <strong>Israt</strong> <i>✦</i></span>
+      <span>MADE FOR CURIOUS MINDS</span>
+    </footer>
+  </main>
+
+  <div class="lesson-overlay hidden" id="lessonOverlay">
+    <article class="lesson-panel" role="dialog" aria-modal="true" aria-labelledby="lessonTitle">
+      <button class="close-button" id="closeLesson" aria-label="Close lesson">×</button>
+      <p class="eyebrow" id="lessonCourse">COURSE LESSON</p>
+      <h2 id="lessonTitle">Topic title</h2>
+      <p id="lessonIntro" class="lesson-intro"></p>
+      <section class="lesson-section">
+        <h3>What you will learn</h3>
+        <p id="lessonDetails"></p>
+      </section>
+      <section class="lesson-section">
+        <h3>Practical example</h3>
+        <div class="code-toolbar"><span id="codeLanguage">CODE EXAMPLE</span><button class="copy-button" id="copyExample" type="button">Copy Code</button></div>
+        <pre><code id="lessonExample"></code></pre>
+        <p id="exampleOutput" class="example-output"></p>
+      </section>
+      <section class="lesson-section practice-section">
+        <h3>Practice task</h3>
+        <p id="lessonPractice"></p>
+      </section>
+      <section class="lesson-section">
+        <h3>Important points</h3>
+        <p id="lessonImportant"></p>
+      </section>
+      <p class="lesson-reminder">✦ Tip: Type the example yourself and practise it. Changing the code is a good way to learn.</p>
+      <div class="lesson-navigation">
+        <button class="secondary-button" id="previousTopic">← Previous</button>
+        <span id="lessonPosition"></span>
+        <button class="primary-button" id="nextTopic">Next →</button>
+      </div>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
